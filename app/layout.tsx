@@ -13,7 +13,35 @@ const cutive = Cutive_Mono({
   weight: ["400"], // optional
 });
 
-export const metadata = { title: "guess what?" };
+export const metadata = {
+  metadataBase: new URL("https://yer.gay"), // your canonical origin
+  title: {
+    default: "guess what?",
+    template: "%s · yer gay",
+  },
+  description: "yer gay. 🌸",
+  openGraph: {
+    title: "guess what?",
+    description: "yer gay. 🌸",
+    url: "/",
+    siteName: "yer gay",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "yer gay" }],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "guess what?",
+    description: "yer gay",
+    images: ["/og.png"],
+    // creator: "@yourhandle", // optional
+  },
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+};
 
 export default function RootLayout({
   children,
