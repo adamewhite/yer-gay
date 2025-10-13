@@ -1,34 +1,31 @@
 import Image from "next/image";
 import { headers } from "next/headers";
 
-export const dynamic = "force-dynamic"; // read Host header at runtime
+export const dynamic = "force-dynamic";
 
-// read subdomain from Host
 function getSubdomain(host: string) {
-  const h = host.split(":")[0].toLowerCase(); // strip port
+  const h = host.split(":")[0].toLowerCase();
 
-  // 1) Local dev: *.localhost
+  // *.localhost for dev
   if (h.endsWith(".localhost")) {
-    const sub = h.slice(0, -".localhost".length); // "rob.localhost" -> "rob"
+    const sub = h.slice(0, -".localhost".length);
     return sub === "www" ? "" : sub;
   }
 
-  // 2) Production: your real root domain (e.g., yer.gay)
+  // real domain (configure ROOT_DOMAIN in .env.local for prod)
   const ROOT = (process.env.ROOT_DOMAIN || "yer.gay").toLowerCase();
   if (h === ROOT) return "";
   if (h.endsWith("." + ROOT)) {
-    const sub = h.slice(0, -("." + ROOT).length); // "rob.yer.gay" -> "rob"
+    const sub = h.slice(0, -("." + ROOT).length);
     return sub === "www" ? "" : sub;
   }
 
-  // 3) Fallback: generic multi-label host (a.b.c.d)
   const parts = h.split(".");
   if (parts.length >= 3) return parts.slice(0, -2).join(".");
   return "";
 }
 
 function toDisplayName(sub: string) {
-  // "rob-smith" -> "Rob Smith"
   return sub
     .replace(/[_.-]+/g, " ")
     .split(" ")
@@ -37,10 +34,11 @@ function toDisplayName(sub: string) {
     .join(" ");
 }
 
-export default function Home() {
-  const host = headers().get("host") ?? "";
+export default async function Home() {
+  const hdrs = await headers(); // <-- await here
+  const host = hdrs.get("host") ?? "";
   const sub = getSubdomain(host);
-  const name = toDisplayName(sub); // "Rob", "Rob Smith", etc.
+  const name = toDisplayName(sub);
 
   return (
     <main style={{ position: "fixed", inset: 0, overflow: "hidden" }}>
