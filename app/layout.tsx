@@ -19,10 +19,10 @@ export const metadata = {
     default: "guess what?",
     template: "%s · yer gay",
   },
-  description: "yer gay. 🌸",
+  description: "yer gay",
   openGraph: {
     title: "guess what?",
-    description: "yer gay. 🌸",
+    description: "yer gay",
     url: "/",
     siteName: "yer gay",
     images: [
