@@ -1,5 +1,12 @@
 import Image from "next/image";
 import { headers } from "next/headers";
+import { Pinyon_Script } from "next/font/google";
+
+const pinyon = Pinyon_Script({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400"], // optional
+});
 
 export const dynamic = "force-dynamic";
 
@@ -65,21 +72,23 @@ export default async function Home() {
 
       {/* Top-center: "Rob," only if there is a subdomain */}
       {name && (
-        <div className="[text-shadow: 0_1px_0_#d48af6, 0_3px_6px_rgba(0,0,0,.45), 0_10px_20px_rgba(0,0,0,.25) ] absolute top-6 left-1/2 z-20 inline-block -translate-x-1/2 pb-[0.25em] text-[3rem] leading-[1.25] font-extrabold whitespace-nowrap text-[#e9a8ff] sm:text-[4rem] md:text-[5.5rem] lg:text-[5.5rem] xl:text-[6rem]">
+        <div
+          className={`[text-shadow: 0_1px_0_#d48af6, 0_3px_6px_rgba(0,0,0,.45), 0_10px_20px_rgba(0,0,0,.25) ] ${pinyon.className} absolute top-6 left-1/2 z-20 inline-block -translate-x-1/2 pb-[0.25em] text-[3rem] leading-[1.25] font-extrabold whitespace-nowrap text-[#7fff2f] sm:text-[4rem] md:text-[5.5rem] lg:text-[5.5rem] xl:text-[6rem]`}
+        >
           {name},
         </div>
       )}
 
       {/* Left middle: "Yer" */}
       <div className="absolute inset-y-0 left-0 z-20 flex items-center pl-8">
-        <span className="[text-shadow: 0_1px_0_#d48af6, 0_3px_6px_rgba(0,0,0,.45), 0_10px_20px_rgba(0,0,0,.25) ] inline-block pb-[0.25em] text-[3rem] leading-[1.25] font-extrabold whitespace-nowrap text-[#e9a8ff] sm:text-[4rem] md:text-[5.5rem] lg:text-[5.5rem] xl:text-[6rem]">
+        <span className="[text-shadow: 0_1px_0_#d48af6, 0_3px_6px_rgba(0,0,0,.45), 0_10px_20px_rgba(0,0,0,.25) ] inline-block pb-[0.25em] text-[3rem] leading-[1.25] font-extrabold whitespace-nowrap text-[#d160f7] sm:text-[4rem] md:text-[5.5rem] lg:text-[5.5rem] xl:text-[6rem]">
           yer
         </span>
       </div>
       {/* Right middle: "gay." */}
       <div className="absolute inset-y-0 right-0 z-20 flex items-center pr-8">
-        <span className="/* base text color (top tint) */ [text-shadow: 0_1px_0_#d48af6, /* slight darker step */ 0_3px_6px_rgba(0,0,0,.45), /* soft glow */ 0_10px_20px_rgba(0,0,0,.25) /* long falloff */ ] inline-block pb-[0.25em] text-[3rem] leading-[1.25] font-extrabold whitespace-nowrap text-[#e9a8ff] sm:text-[4rem] md:text-[5.5rem] lg:text-[5.5rem] xl:text-[6rem]">
-          gay.
+        <span className="/* base text color (top tint) */ [text-shadow: 0_1px_0_#d48af6, /* slight darker step */ 0_3px_6px_rgba(0,0,0,.45), /* soft glow */ 0_10px_20px_rgba(0,0,0,.25) /* long falloff */ ] inline-block pb-[0.25em] text-[3rem] leading-[1.25] font-extrabold whitespace-nowrap text-[#d160f7] sm:text-[4rem] md:text-[5.5rem] lg:text-[5.5rem] xl:text-[6rem]">
+          gay
         </span>
       </div>
     </main>

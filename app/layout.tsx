@@ -1,13 +1,19 @@
-import './globals.css';
-import { Pinyon_Script } from 'next/font/google';
+import "./globals.css";
+import { Pinyon_Script, Cutive_Mono } from "next/font/google";
 
-const bbh = Pinyon_Script({
-  subsets: ['latin'],
-  display: 'swap',
-  weight: ['400'], // optional
+const pinyon = Pinyon_Script({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400"], // optional
 });
 
-export const metadata = { title: 'Hyacinth' };
+const cutive = Cutive_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400"], // optional
+});
+
+export const metadata = { title: "Hyacinth" };
 
 export default function RootLayout({
   children,
@@ -15,8 +21,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang='en'>
-      <body className={bbh.className}>{children}</body>
+    <html lang="en">
+      <body className={`${cutive.className} ${pinyon.className}`}>
+        {children}
+      </body>
     </html>
   );
 }
