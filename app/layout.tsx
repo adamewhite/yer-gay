@@ -25,7 +25,9 @@ export const metadata = {
     description: "yer gay. 🌸",
     url: "/",
     siteName: "yer gay",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "yer gay" }],
+    images: [
+      { url: "/chinchilla.gif", width: 1200, height: 630, alt: "yer gay" },
+    ],
     locale: "en_US",
     type: "website",
   },
@@ -33,7 +35,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "guess what?",
     description: "yer gay",
-    images: ["/og.png"],
+    images: ["/chinchilla.gif"],
     // creator: "@yourhandle", // optional
   },
   icons: {
