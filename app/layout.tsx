@@ -13,7 +13,7 @@ const cutive = Cutive_Mono({
   weight: ["400"], // optional
 });
 
-export const metadata = { title: "Hyacinth" };
+export const metadata = { title: "guess what?" };
 
 export default function RootLayout({
   children,
